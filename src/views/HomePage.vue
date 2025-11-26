@@ -3,6 +3,11 @@
     <ion-header :translucent="true">
       <ion-toolbar color="primary">
         <ion-title>Cryptocurrency List</ion-title>
+        <ion-buttons slot="end">
+          <ion-button @click="fetchCryptos" :disabled="loading">
+            <ion-icon slot="icon-only" :icon="refreshOutline"></ion-icon>
+          </ion-button>
+        </ion-buttons>
       </ion-toolbar>
     </ion-header>
 
@@ -46,14 +51,6 @@
             </div>
           </ion-item>
         </ion-list>
-
-        <!-- Refresh button -->
-        <div v-if="!loading && !error" class="refresh-container">
-          <ion-button @click="fetchCryptos" expand="block" fill="outline">
-            <ion-icon slot="start" :icon="refreshOutline"></ion-icon>
-            Refresh Data
-          </ion-button>
-        </div>
       </div>
     </ion-content>
   </ion-page>
@@ -71,6 +68,7 @@ import {
   IonItem,
   IonSpinner,
   IonButton,
+  IonButtons,
   IonIcon
 } from '@ionic/vue';
 import { refreshOutline, alertCircleOutline } from 'ionicons/icons';
@@ -210,6 +208,6 @@ onMounted(() => {
 }
 
 ion-list {
-  padding-bottom: 80px;
+  padding-bottom: 16px;
 }
 </style>
